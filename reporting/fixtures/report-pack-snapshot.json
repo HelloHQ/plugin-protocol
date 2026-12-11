@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-10T03:00:00.000Z",
+  "portfolios": [
+    {
+      "id": "trust",
+      "name": "Family Trust",
+      "currencies": [
+        {
+          "currency": "SGD",
+          "assets": {
+            "recorded": "100000",
+            "complete": true,
+            "first_valuation": "2026-09-30T00:00:00.000Z",
+            "last_valuation": "2026-09-30T00:00:00.000Z"
+          },
+          "liabilities": {
+            "recorded": "0",
+            "complete": true,
+            "first_valuation": "2026-09-30T00:00:00.000Z",
+            "last_valuation": "2026-09-30T00:00:00.000Z"
+          },
+          "net_worth": "100000"
+        }
+      ],
+      "has_unassigned_valuations": false
+    },
+    {
+      "id": "family",
+      "name": "Family Holdings",
+      "currencies": [
+        {
+          "currency": "SGD",
+          "assets": {
+            "recorded": "100000",
+            "complete": true,
+            "first_valuation": "2026-09-30T00:00:00.000Z",
+            "last_valuation": "2026-09-30T00:00:00.000Z"
+          },
+          "liabilities": {
+            "recorded": null,
+            "complete": false,
+            "first_valuation": null,
+            "last_valuation": null
+          },
+          "net_worth": null
+        }
+      ],
+      "has_unassigned_valuations": false
+    }
+  ],
+  "currencies": [
+    {
+      "currency": "SGD",
+      "assets": {
+        "recorded": "100000",
+        "complete": true,
+        "first_valuation": "2026-09-30T00:00:00.000Z",
+        "last_valuation": "2026-09-30T00:00:00.000Z"
+      },
+      "liabilities": {
+        "recorded": "0",
+        "complete": false,
+        "first_valuation": "2026-09-30T00:00:00.000Z",
+        "last_valuation": "2026-09-30T00:00:00.000Z"
+      },
+      "net_worth": null
+    }
+  ],
+  "shared_interests": [
+    [
+      "Family Trust",
+      "Family Holdings"
+    ]
+  ],
+  "unavailable_equivalents": [
+    "USD"
+  ],
+  "has_unassigned_valuations": false,
+  "has_unresolved_ownership": false,
+  "adjusted_group": null
+}

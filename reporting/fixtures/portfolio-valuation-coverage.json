@@ -1,0 +1,33 @@
+{
+  "portfolios": [
+    {
+      "id": "family-portfolio",
+      "coverage": {
+        "assets": {
+          "eligible": 2,
+          "valued": 1,
+          "missing": 1,
+          "invalid": 0
+        },
+        "debts": {
+          "eligible": 1,
+          "valued": 1,
+          "missing": 0,
+          "invalid": 0
+        }
+      },
+      "totals": [
+        {
+          "currency_id": "SGD",
+          "total": 1325.5,
+          "assets": "1250.5",
+          "debts": "75",
+          "assets_as_of": "2026-09-30T00:00:00Z",
+          "debts_as_of": "2026-09-29T00:00:00Z",
+          "assets_earliest_as_of": "2026-09-30T00:00:00Z",
+          "debts_earliest_as_of": "2026-09-29T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "portfolios": [
+    {
+      "id": "family-portfolio",
+      "name": "Family portfolio"
+    }
+  ],
+  "family_meeting_appendix": false,
+  "export_formats": [
+    "pdf",
+    "html",
+    "markdown",
+    "text"
+  ],
+  "report_types": [
+    "net_worth",
+    "family_meeting"
+  ],
+  "meeting_editable": true,
+  "initial_portfolio_id": null,
+  "initial_report_type": "family_meeting"
+}
