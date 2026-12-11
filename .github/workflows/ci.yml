@@ -17,7 +17,7 @@ jobs:
       # ── JSON Schema validation ──────────────────────────────────────────────
       - name: Validate JSON schemas (well-formed)
         run: |
-          for f in sidecar/*.json; do
+          for f in sidecar/*.json reporting/*.schema.json reporting/fixtures/*.json; do
             python3 -m json.tool "$f" > /dev/null
             echo "✅ well-formed: $f"
           done
@@ -25,8 +25,15 @@ jobs:
       - name: Validate JSON schemas (draft 2020-12 meta-schema)
         run: |
           pip install --quiet check-jsonschema
-          check-jsonschema --check-metaschema sidecar/*.json
+          check-jsonschema --check-metaschema sidecar/*.json reporting/*.schema.json
           echo "✅ all schemas valid against JSON Schema draft 2020-12"
+
+      - name: Validate Report Pack fixtures
+        run: |
+          for fixture in reporting/fixtures/*.json; do
+            name="$(basename "$fixture" .json)"
+            check-jsonschema --schemafile "reporting/$name.schema.json" "$fixture"
+          done
 
       # ── WIT syntax validation ───────────────────────────────────────────────
       - name: Install wasm-tools

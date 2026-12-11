@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HelloHQ/plugin-protocol/reporting/report-pack-snapshot.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "generated_at",
+    "portfolios",
+    "currencies",
+    "shared_interests",
+    "unavailable_equivalents",
+    "has_unassigned_valuations",
+    "has_unresolved_ownership",
+    "adjusted_group"
+  ],
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "portfolios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "currencies",
+          "has_unassigned_valuations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/totals"
+            }
+          },
+          "has_unassigned_valuations": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "currencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/totals"
+      }
+    },
+    "shared_interests": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2
+      }
+    },
+    "unavailable_equivalents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+      }
+    },
+    "has_unassigned_valuations": {
+      "type": "boolean"
+    },
+    "has_unresolved_ownership": {
+      "type": "boolean"
+    },
+    "adjusted_group": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "currencies"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "currencies": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/totals"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "subtotal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded",
+        "complete",
+        "first_valuation",
+        "last_valuation"
+      ],
+      "properties": {
+        "recorded": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?\\d+(\\.\\d+)?$"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "first_valuation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_valuation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "assets",
+        "liabilities",
+        "net_worth"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "assets": {
+          "$ref": "#/$defs/subtotal"
+        },
+        "liabilities": {
+          "$ref": "#/$defs/subtotal"
+        },
+        "net_worth": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^-?\\d+(\\.\\d+)?$"
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ artifacts in this repository.
 | [`sidecar/lifecycle.schema.json`](sidecar/lifecycle.schema.json) | Tier 1 (Python sidecar) | host sidecar driver, Python SDK |
 | [`sidecar/envelope.schema.json`](sidecar/envelope.schema.json) | Tier 1 (Python sidecar) | host sidecar driver, Python SDK |
 | [`sidecar/host-calls.schema.json`](sidecar/host-calls.schema.json) | Tier 1 (Python sidecar) | host sidecar driver, Python SDK |
+| [Report Pack](reporting/README.md) | Desktop WebView and Tier 1 | active workspace, aggregate coverage, and report options |
 
 ## Versioning
 
