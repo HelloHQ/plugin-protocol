@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HelloHQ/plugin-protocol/reporting/report-pack-request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lang",
+    "portfolio_ids",
+    "report_type",
+    "include_portfolio_appendix"
+  ],
+  "properties": {
+    "lang": {
+      "enum": [
+        "en",
+        "zh-Hans"
+      ]
+    },
+    "portfolio_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "report_type": {
+      "enum": [
+        "net_worth",
+        "family_meeting"
+      ]
+    },
+    "include_portfolio_appendix": {
+      "const": false
+    },
+    "time_zone": {
+      "type": "string"
+    },
+    "utc_offset_minutes": {
+      "type": "integer",
+      "minimum": -840,
+      "maximum": 840
+    }
+  }
+}
