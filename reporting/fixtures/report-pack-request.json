@@ -1,0 +1,10 @@
+{
+  "lang": "zh-Hans",
+  "portfolio_ids": [
+    "family-portfolio"
+  ],
+  "report_type": "family_meeting",
+  "include_portfolio_appendix": false,
+  "time_zone": "Asia/Singapore",
+  "utc_offset_minutes": 480
+}

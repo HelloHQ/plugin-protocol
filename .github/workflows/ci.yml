@@ -17,7 +17,7 @@ jobs:
       # ── JSON Schema validation ──────────────────────────────────────────────
       - name: Validate JSON schemas (well-formed)
         run: |
-          for f in sidecar/*.json; do
+          for f in sidecar/*.json reporting/*.schema.json reporting/fixtures/*.json; do
             python3 -m json.tool "$f" > /dev/null
             echo "✅ well-formed: $f"
           done
@@ -25,22 +25,33 @@ jobs:
       - name: Validate JSON schemas (draft 2020-12 meta-schema)
         run: |
           pip install --quiet check-jsonschema
-          check-jsonschema --check-metaschema sidecar/*.json
+          check-jsonschema --check-metaschema sidecar/*.json reporting/*.schema.json
           echo "✅ all schemas valid against JSON Schema draft 2020-12"
+
+      - name: Validate Report Pack fixtures
+        run: |
+          for fixture in reporting/fixtures/*.json; do
+            name="$(basename "$fixture" .json)"
+            check-jsonschema --schemafile "reporting/$name.schema.json" "$fixture"
+          done
 
       # ── WIT syntax validation ───────────────────────────────────────────────
       - name: Install wasm-tools
+        env:
+          WASM_TOOLS_VERSION: "1.252.0"
+          WASM_TOOLS_SHA256: 097b1181d5b2bc3f2ebc44b4e72edf18308902023f1f1483a1a7dc1268ea988d
         run: |
-          # Tag is e.g. "v1.251.0"; asset filename drops the "v" prefix.
-          TAG=$(curl -sf https://api.github.com/repos/bytecodealliance/wasm-tools/releases/latest \
-                | python3 -c "import sys,json; print(json.load(sys.stdin)['tag_name'])")
-          VER="${TAG#v}"
-          mkdir -p "$HOME/.local/bin"
-          curl -sSfL \
-            "https://github.com/bytecodealliance/wasm-tools/releases/download/${TAG}/wasm-tools-${VER}-x86_64-linux.tar.gz" \
-            | tar -xzf - --strip-components=1 -C "$HOME/.local/bin"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          wasm-tools --version
+          asset="wasm-tools-${WASM_TOOLS_VERSION}-x86_64-linux.tar.gz"
+          archive="$RUNNER_TEMP/$asset"
+          install_dir="$RUNNER_TEMP/wasm-tools"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$archive" \
+            "https://github.com/bytecodealliance/wasm-tools/releases/download/v${WASM_TOOLS_VERSION}/$asset"
+          printf '%s  %s\n' "$WASM_TOOLS_SHA256" "$archive" | sha256sum --check
+          mkdir -p "$install_dir"
+          tar -xzf "$archive" --strip-components=1 -C "$install_dir"
+          printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
+          "$install_dir/wasm-tools" --version
 
       - name: Validate WIT syntax
         run: |
