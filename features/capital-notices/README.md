@@ -16,6 +16,13 @@ this plugin's payloads inside the existing Tier 1 envelope.
   amounts in another or unresolved currency need review. Each suggestion
   carries its raw source text, page and line. The host verifies the source
   and requires user review before any approved record, reminder or payment link.
+- An unsupported funding currency or conflicting payable currencies need review.
+  Review is also required when the due date precedes the issue date or the
+  administrator is missing. Distinct investor references can signal multiple
+  obligations even when the call reference and amount repeat.
+- In the simple gross-less-credit layout without a separate fee, conflicting
+  breakdown values need review. The payable amount on the source remains the
+  suggestion. The parser never derives a new payable amount from the breakdown.
 
 The shared examples in [`extraction-v1.fixtures.json`](extraction-v1.fixtures.json)
 are synthetic. The app and SDK keep fixture copies for offline checks.
