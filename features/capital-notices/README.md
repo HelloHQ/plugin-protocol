@@ -12,10 +12,12 @@ this plugin's payloads inside the existing Tier 1 envelope.
   `multiple_obligations`, `unrecognized_notice` or `conflicting_values` on
   `kind` asks the host to start manual review.
 - Dates are absolute ISO calendar dates without a time. Amounts are
-  non-negative decimal strings. Each suggestion carries its raw source
-  text and page and line. The host verifies the source and requires user
-  review before any approved record, reminder or payment link.
+  non-negative decimal strings. The result has one currency. Breakdown
+  amounts in another or unresolved currency need review. Each suggestion
+  carries its raw source text, page and line. The host verifies the source
+  and requires user review before any approved record, reminder or payment link.
 
 The shared examples in [`extraction-v1.fixtures.json`](extraction-v1.fixtures.json)
-are synthetic. The app and SDK test against copies of this fixture so their
-tests work offline and can land in either order.
+are synthetic. The app and SDK keep fixture copies for offline checks.
+The SDK checks them against the canonical schemas when CI supplies this
+checkout.
