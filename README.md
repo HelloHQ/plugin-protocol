@@ -10,6 +10,7 @@ artifacts in this repository.
 | [`sidecar/lifecycle.schema.json`](sidecar/lifecycle.schema.json) | Tier 1 (Python sidecar) | host sidecar driver, Python SDK |
 | [`sidecar/envelope.schema.json`](sidecar/envelope.schema.json) | Tier 1 (Python sidecar) | host sidecar driver, Python SDK |
 | [`sidecar/host-calls.schema.json`](sidecar/host-calls.schema.json) | Tier 1 (Python sidecar) | host sidecar driver, Python SDK |
+| [`features/capital-notices/`](features/capital-notices/) | Tier 1 capital notice extraction | HelloHQ desktop, Capital Notices plugin |
 
 ## Versioning
 
